@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="charter">
+  <title>ייפוי כוח לעתירת ספקי גפ״ן לבג״ץ — מכרז 13/3.2022</title>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Charter palette — Navy, Warm Cream/White & Burnished Brass/Amber */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --on-secondary: #fffdf8;
+      --secondary-container: #e4efe9;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+      --error-container: #fbeaea;
+
+      /* Semantic */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --warning-surface: #f9f2e3;
+      --navy-muted: color-mix(in srgb, var(--on-primary) 80%, var(--primary));
+      --navy-brass-text: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      --navy-elevated: color-mix(in srgb, var(--primary) 82%, #ffffff);
+      --focus: var(--primary);
+
+      /* Fonts (RTL Hebrew adapted) */
+      --font-headline: 'Frank Ruhl Libre', serif;
+      --font-body: 'Heebo', sans-serif;
+      --font-label: 'Heebo', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.025rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape (Charter squared 2px corners) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --thick-brass-rule: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .title-band :focus-visible {
+      outline: 3px solid var(--outline);
+      outline-offset: 2px;
+    }
+
+    /* Header / Navy Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--thick-brass-rule);
+      padding: var(--space-lg) var(--space-md) var(--space-xl);
+    }
+    .title-band-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--navy-brass-text);
+      margin-bottom: var(--space-xs);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-primary);
+      border-bottom: 1px solid var(--outline);
+      padding-bottom: var(--space-sm);
+    }
+    .title-band .lede {
+      margin: 0;
+      color: var(--navy-muted);
+      font-size: var(--body-size);
+      max-width: 60ch;
+    }
+
+    /* Countdown card on navy */
+    .countdown-box {
+      background: var(--navy-elevated);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .countdown-label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--navy-brass-text);
+      margin-bottom: var(--space-sm);
+    }
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .countdown-unit {
+      background: var(--primary);
+      border-top: 2px solid var(--outline);
+      padding: var(--space-sm) var(--space-xs);
+      text-align: center;
+      border-radius: var(--rounded);
+    }
+    .countdown-num {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+      line-height: 1.1;
+      color: var(--on-primary);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .countdown-name {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--navy-muted);
+      margin-top: var(--space-xs);
+    }
+    .countdown-status {
+      margin: var(--space-sm) 0 0 0;
+      font-size: var(--label-size);
+      color: var(--navy-muted);
+    }
+
+    /* Trust strip */
+    .trust-strip {
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .trust-strip-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .trust-item i, .trust-item svg {
+      color: var(--tertiary);
+      flex-shrink: 0;
+    }
+
+    /* Main Asymmetric Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    .main-col, .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Charter figure-card / leaf panel */
+    .leaf-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .leaf-card--flat {
+      border-top: none;
+      border: var(--hairline);
+    }
+
+    /* Section Headings */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin: 0 0 var(--space-md) 0;
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--primary);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--primary);
+    }
+
+    /* 3-Line Legal Summary */
+    .summary-lines {
+      margin: 0 0 var(--space-md) 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .summary-lines li {
+      position: relative;
+      padding-right: var(--space-md);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .summary-lines li::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      background: var(--outline);
+      border-radius: var(--rounded);
+    }
+
+    /* Full POA Accordion */
+    .poa-full-panel {
+      margin-top: var(--space-md);
+      border: var(--hairline);
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      max-height: 360px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .poa-full-panel[hidden] { display: none; }
+    .poa-full-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-align: center;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--primary);
+    }
+    .poa-full-list {
+      margin: var(--space-sm) 0;
+      padding-right: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-elevated);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .btn-subtle {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-subtle:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-positive {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn-positive:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--secondary) 85%, #000000);
+    }
+    .btn-block {
+      width: 100%;
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    /* Form Controls */
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .req-mark {
+      color: var(--error);
+      margin-right: 2px;
+    }
+    .opt-mark {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+    .field-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 1rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+    .field-input.is-invalid {
+      border-color: var(--error);
+      background: var(--error-container);
+    }
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .field-error {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--error);
+      min-height: 1.1em;
+    }
+    .field-error:empty {
+      display: none;
+    }
+
+    /* Signature Area */
+    .sig-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .sig-mode-tabs {
+      display: inline-flex;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      padding: 2px;
+      gap: 2px;
+    }
+    .sig-tab {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--rounded);
+    }
+    .sig-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .sig-pad-wrap {
+      position: relative;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .sig-pad-wrap.is-invalid {
+      border-color: var(--error);
+      box-shadow: 0 0 0 2px var(--error-container);
+    }
+    #sig-canvas {
+      display: block;
+      width: 100%;
+      height: 165px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .sig-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      opacity: 0.7;
+    }
+    .sig-placeholder[hidden] { display: none; }
+    .sig-baseline {
+      position: absolute;
+      left: var(--space-lg);
+      right: var(--space-lg);
+      bottom: 34px;
+      border-bottom: 1px dashed var(--outline-variant);
+      pointer-events: none;
+    }
+    .sig-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .typed-sig-preview {
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      text-align: center;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.65rem;
+      color: var(--primary);
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Legal Checkbox */
+    .legal-check-box {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .legal-check-box.is-invalid {
+      border-color: var(--error);
+      background: var(--error-container);
+    }
+    .legal-check-box input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .legal-check-text {
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    /* Form Banner Error */
+    .form-alert {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-right: 4px solid var(--error);
+      background: var(--error-container);
+      color: var(--error);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .form-alert[hidden] { display: none; }
+
+    /* Completion Screen */
+    .completion-panel[hidden] { display: none; }
+    .steps-checklist {
+      list-style: none;
+      margin: 0 0 var(--space-md) 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-size: 0.95rem;
+    }
+    .step-item.is-done {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--on-surface);
+    }
+    .step-item.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .step-item.is-done .step-badge {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .step-item.is-active .step-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Warning Callout */
+    .deadline-callout {
+      padding: var(--space-md);
+      background: var(--warning-surface);
+      border-right: 4px solid var(--tertiary);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .deadline-callout strong {
+      color: var(--primary);
+    }
+
+    /* PDF Preview Box */
+    .preview-box {
+      border: var(--hairline);
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .preview-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .filename-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-radius: var(--rounded);
+    }
+    .preview-pager {
+      display: inline-flex;
+      gap: var(--space-xs);
+    }
+    .preview-frame {
+      background: var(--surface-container);
+      border: var(--hairline);
+      padding: var(--space-sm);
+      display: flex;
+      justify-content: center;
+      margin-bottom: var(--space-sm);
+    }
+    .preview-img {
+      display: block;
+      max-width: 100%;
+      width: 320px;
+      height: auto;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+
+    /* Device-aware Action Blocks */
+    .dispatch-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dispatch-block[hidden] { display: none; }
+    .secondary-link-row {
+      text-align: center;
+      padding-top: var(--space-xs);
+    }
+    .text-link {
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--outline);
+      text-underline-offset: 4px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: var(--space-xs);
+    }
+    .text-link:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    /* Desktop Gmail Ready Panel */
+    .gmail-draft-box {
+      border: var(--hairline);
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .gmail-draft-box[hidden] { display: none; }
+    .draft-field-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      font-size: 0.875rem;
+    }
+    .draft-field-val {
+      overflow-wrap: anywhere;
+      color: var(--on-surface);
+    }
+    .desktop-action-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Feedback Toast Inline */
+    .inline-toast {
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--secondary-container);
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .inline-toast[hidden] { display: none; }
+
+    /* Colleague Recruitment Block */
+    .colleague-divider {
+      border: none;
+      border-top: var(--brass-rule);
+      margin: var(--space-lg) 0;
+    }
+    .colleague-block {
+      padding: var(--space-lg);
+      background: var(--background);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .colleague-block.is-highlighted {
+      background: var(--primary-container);
+      border: 2px solid var(--primary);
+      border-top: 4px solid var(--outline);
+    }
+    .colleague-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Legal Plain-Language Translation Box */
+    .translation-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .translation-list li {
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-size: 0.92rem;
+    }
+    .translation-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .translation-term {
+      display: block;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .faq-item {
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+    }
+    .faq-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: right;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .faq-trigger:hover {
+      background: var(--surface-container);
+    }
+    .faq-icon {
+      flex-shrink: 0;
+      color: var(--tertiary);
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .faq-trigger[aria-expanded="true"] .faq-icon {
+      transform: rotate(180deg);
+    }
+    .faq-body {
+      padding: 0 var(--space-md) var(--space-md);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    .faq-body[hidden] { display: none; }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-md) var(--space-xl);
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 900px) {
+      .title-band-inner {
+        grid-template-columns: 1fr;
+      }
+      .page-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-md) var(--space-sm) var(--space-lg);
+      }
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .leaf-card {
+        padding: var(--space-md);
+      }
+      .form-row-2,
+      .desktop-action-row,
+      .colleague-actions {
+        grid-template-columns: 1fr;
+      }
+      .countdown-grid {
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <span class="kicker">נציגות מתנדבת של ספקי גפ״ן • משרד עו״ד דרויש גבע</span>
+        <h1>ייפוי כוח לעתירת ספקי גפ״ן לבג״ץ</h1>
+        <p class="lede">
+          מצטרפים בדקה אחת מהנייד או מהמחשב לעתירה ולבקשה לצו ביניים להקפאת מכרז מס׳ <bdi dir="ltr">13/3.2022</bdi> ועצירת מנגנון הקנסות והשימועים.
+        </p>
+      </div>
+
+      <div class="countdown-box" aria-live="polite">
+        <div class="countdown-label">
+          <i data-lucide="clock" width="16" height="16" aria-hidden="true"></i>
+          <span>מועד נעילת רשימת ייפויי הכוח: רביעי <bdi dir="ltr">23.12.2026</bdi> בשעה <bdi dir="ltr">17:00</bdi></span>
+        </div>
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-days">--</span>
+            <span class="countdown-name">ימים</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-hours">--</span>
+            <span class="countdown-name">שעות</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-mins">--</span>
+            <span class="countdown-name">דקות</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-secs">--</span>
+            <span class="countdown-name">שניות</span>
+          </div>
+        </div>
+        <p class="countdown-status" id="countdown-status">הגשת העתירה לבג״ץ: יום חמישי <bdi dir="ltr">24.12.2026</bdi></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="trust-strip">
+    <div class="trust-strip-inner">
+      <span class="trust-item">
+        <i data-lucide="shield-check" width="16" height="16" aria-hidden="true"></i>
+        <span><bdi dir="ltr">0</bdi> ש״ח עלות והתחייבות</span>
+      </span>
+      <span class="trust-item">
+        <i data-lucide="scale" width="16" height="16" aria-hidden="true"></i>
+        <span>מוגבל למכרז <bdi dir="ltr">13/3.2022</bdi> בלבד</span>
+      </span>
+      <span class="trust-item">
+        <i data-lucide="briefcase" width="16" height="16" aria-hidden="true"></i>
+        <span>מיוצג ע״י משרד עו״ד דרויש גבע (<bdi dir="ltr">office@darvish-geva.com</bdi>)</span>
+      </span>
+      <span class="trust-item">
+        <i data-lucide="lock" width="16" height="16" aria-hidden="true"></i>
+        <span>הפקה פרטית <bdi dir="ltr">100%</bdi> בדפדפן שלך</span>
+      </span>
+    </div>
+  </div>
+
+  <main class="page-grid">
+    <!-- Primary Column: Summary + Form / Completion Screen -->
+    <div class="main-col">
+
+      <!-- Legal Summary + Full Text Accordion -->
+      <section class="leaf-card" aria-labelledby="summary-heading">
+        <h2 class="section-head" id="summary-heading">תמצית ייפוי הכוח לפני החתימה</h2>
+        <ul class="summary-lines">
+          <li>הנכם ממנים את עורכי הדין רותם דרויש ו/או רון גבע ממשרד עו״ד דרויש גבע לייצג אתכם אל מול משרד החינוך וועדת המכרזים בקשר למכרז מס׳ <bdi dir="ltr">13/3.2022</bdi> בלבד.</li>
+          <li>המינוי מסמיך אותם להגיש עתירה לבג״ץ, בקשה לצו ביניים להקפאת המכרז ועצירת הקנסות והשימועים, והליכים הנובעים ממכרז זה בלבד.</li>
+          <li>החתימה היא ב־<bdi dir="ltr">0</bdi> ש״ח ללא שום עלות או התחייבות כספית (פתוחה גם למי שלא תרם), ואינה מעניקה סמכות בשום עניין אחר של העסק.</li>
+        </ul>
+
+        <button type="button" class="btn btn-secondary btn-sm" id="toggle-full-poa-btn" aria-expanded="false" aria-controls="full-poa-panel" onclick="toggleFullPoa()">
+          <i data-lucide="file-text" width="16" height="16" aria-hidden="true"></i>
+          <span id="toggle-full-poa-label">קריאת הנוסח המלא (11 סעיפים)</span>
+        </button>
+
+        <div id="full-poa-panel" class="poa-full-panel" hidden>
+          <p class="poa-full-title">ייפוי כוח</p>
+          <p>
+            אני הח״מ <strong id="poa-live-name">______________</strong>, ע.מ./ח.פ. מס׳ <strong id="poa-live-id"><bdi dir="ltr">___________</bdi></strong>, ממנה בזה עורכי הדין רותם דרויש ו/או רון גבע ממשרד דרויש גבע, משרד עורכי דין, כולם יחד וכל אחד מהם לחוד — להיות באי כוחי בכל הנוגע לטיפול אל מול משרד החינוך, ועדת המכרזים שלו וכל גורם מטעמם בקשר למכרז מס׳ <bdi dir="ltr">13/3.2022</bdi> – מאגר ספקי תוכניות ומענים עבור מערכת החינוך, לרבות השתתפותי בו, הליכי ההבהרות, ההשגות והפניות בקשר אליו, וכל הליך הנוגע או הנובע מהמכרז (״<strong>ההליך</strong>״).
+          </p>
+          <p>
+            מבלי לפגוע בכלליות המינוי הנ״ל, יהיו באי כוחי רשאים לעשות ולפעול בשמי ובמקומי בכל הפעולות הבאות, כולן או מקצתן הכל בקשר לעניין הנ״ל ולכל הנובע ממנו, לפי שיקול דעתם, כדלקמן:
+          </p>
+          <ol class="poa-full-list">
+            <li>לחתום על ולהגיש בשמי תביעה או תביעה שכנגד במסגרת ההליך, וכל בקשה, הגנה, התנגדות, בקשה למתן רשות לערער, ערעור, דיון נוסף, הודעה, טענה, השגה, ערר, או הליך אחר הנוגע או הנובע מההליך, בפני כל ערכאה שיפוטית וללא יוצא מן הכלל.</li>
+            <li>לפנות בשמי ובמקומי למשרד החינוך, לוועדת המכרזים ולכל גורם מטעמם בכל עניין הנוגע להליך, לרבות הגשת שאלות הבהרה, השגות, פניות ובקשות, הגשת בקשות לעיון במסמכי המכרז, בהצעות ובהחלטות ועדת המכרזים בהתאם לתקנות חובת המכרזים, התשנ״ג־<bdi dir="ltr">1993</bdi>, השתתפות בישיבות ובשימועים, וקבלת כל מסמך, מידע או הודעה בקשר להליך.</li>
+            <li>לבקש ולקבל כל חוות דעת הנוגעת להליך.</li>
+            <li>לייצגני ולהופיע בשמי ובמקומי בקשר להליך בפני כל ערכאה שיפוטית, בתי הדין למיניהם, רשויות ממשלתיות, לרבות משרד החינוך וועדת המכרזים שלו, עיריות, מועצות מקומיות ו/או כל רשות אחרת, עד לערכאתם העליונה, ככל שהדברים נוגעים להליך.</li>
+            <li>לנקוט בכל הפעולות הכרוכות בייצוג האמור והמותרות על־פי סדרי הדין ובכללם הזמנת עדים ומינוי מומחים.</li>
+            <li>למסור כל עניין הנובע מההליך לבוררות ולחתום על הסכם בוררות; למסור כל עניין הנובע מההליך להליך גישור או להליך אלטרנטיבי אחר לפתרון סכסוכים, ולהופיע בשמי בהליך כאמור, לפי שיקול דעתו של בא כוחי.</li>
+            <li>להתפשר בכל עניין הנוגע או הנובע מההליך ולחתום על הסכם פשרה, בבית המשפט או מחוצה לו.</li>
+            <li>לנקוט בכל פעולה הדרושה לצורך ביצוע פסק־דין או החלטה או צו הנוגעים להליך, לרבות דרישת צווי מכירה או פקודות מאסר או נקיטה בכל פעולה אחרת המותרת על־פי חוק ההוצאה לפועל, תשכ״ז־<bdi dir="ltr">1967</bdi>, ותקנותיו.</li>
+            <li>לנקוט בכל הפעולות ולחתום על כל מסמך בלי יוצא מן הכלל שבא כוחי ימצא לנכון בכל עניין הנוגע להליך.</li>
+            <li>לבקש ולקבל מידע ומסמכים הנוגעים להליך שיש לי זכאות לקבלם על־פי דין מכל מאגר מידע של רשות כלשהי.</li>
+            <li>לייצגני ולהופיע בשמי ובמקומי בפני רשמים ממשלתיים, לרבות, אך לא רק, רשם החברות והשותפויות, רשם העמותות וההקדשות, רשם האגודות השיתופיות, רשם המקרקעין, רשם לענייני ירושה, לחתום בשמי ובמקומי על כל בקשה או מסמך אחר בקשר לרישום גוף משפטי, לטפל ברישומו או מחיקתו של כל גוף משפטי ולטפל בכל דבר הנוגע לו ולבצע כל פעולה בקשר לאותו גוף משפטי.</li>
+          </ol>
+          <p>הכתוב דלעיל ביחיד יכלול את הרבים ולהפך.</p>
+          <p><strong>ולראיה באתי על החתום ביום <span id="poa-live-date">_____ בחודש _________ 2026</span> :</strong></p>
+        </div>
+      </section>
+
+      <!-- Signing Form Section -->
+      <section class="leaf-card" id="form-section" aria-labelledby="form-heading">
+        <h2 class="section-head" id="form-heading">מילוי פרטים וחתימה על ייפוי הכוח</h2>
+
+        <div id="form-alert" class="form-alert" role="alert" hidden></div>
+
+        <form id="poa-form" class="form-stack" novalidate onsubmit="handleFormSubmit(event)">
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="input-name">
+                שם פרטי ושם משפחה / שם עסק מורשה <span class="req-mark">*</span>
+              </label>
+              <input class="field-input" type="text" id="input-name" name="fullName" autocomplete="name" required oninput="onFieldInput('name')" placeholder="לדוגמה: יעל לוי / סדנאות השראה בע״מ">
+              <span class="field-error" id="err-name" aria-live="polite"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-id">
+                מספר ת.ז. / עוסק מורשה / ח.פ. <span class="req-mark">*</span>
+              </label>
+              <input class="field-input" type="text" id="input-id" name="taxId" inputmode="numeric" maxlength="9" dir="ltr" required oninput="onIdInput(this)" placeholder="8–9 ספרות">
+              <span class="field-hint">ספרות בלבד (<bdi dir="ltr">8–9</bdi> ספרות), מוטמע בנוסח ובשם הקובץ</span>
+              <span class="field-error" id="err-id" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-address">
+              כתובת מגורים או עסק מלאה <span class="req-mark">*</span>
+            </label>
+            <input class="field-input" type="text" id="input-address" name="address" autocomplete="street-address" required oninput="onFieldInput('address')" placeholder="רחוב, מספר בית, עיר">
+            <span class="field-error" id="err-address" aria-live="polite"></span>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="input-email">
+                אימייל החותם (לזיהוי והעתק <bdi dir="ltr">CC</bdi> בעת השליחה) <span class="req-mark">*</span>
+              </label>
+              <input class="field-input" type="email" id="input-email" name="email" inputmode="email" autocomplete="email" dir="ltr" required oninput="onFieldInput('email')" placeholder="name@example.com">
+              <span class="field-error" id="err-email" aria-live="polite"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-field">
+                תחום פעילות בגפ״ן <span class="opt-mark">(רשות)</span>
+              </label>
+              <input class="field-input" type="text" id="input-field" name="activityField" oninput="onFieldInput('field')" placeholder="לדוגמה: טיפול רגשי / מדעים / תיאטרון">
+              <span class="field-error" id="err-field" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <!-- Signature Block -->
+          <div class="field-group">
+            <div class="sig-header">
+              <span class="field-label">חתימה דיגיטלית <span class="req-mark">*</span></span>
+              <div class="sig-mode-tabs" role="tablist" aria-label="אופן החתימה">
+                <button type="button" class="sig-tab is-active" id="tab-sig-draw" role="tab" aria-selected="true" onclick="setSigMode('draw')">חתימה באצבע / עכבר</button>
+                <button type="button" class="sig-tab" id="tab-sig-type" role="tab" aria-selected="false" onclick="setSigMode('type')">גיבוי: הקלדת שם מלא</button>
+              </div>
+            </div>
+
+            <div id="sig-draw-container">
+              <div class="sig-pad-wrap" id="sig-pad-wrap">
+                <canvas id="sig-canvas" aria-label="משטח חתימה דיגיטלית"></canvas>
+                <div class="sig-baseline" aria-hidden="true"></div>
+                <div class="sig-placeholder" id="sig-placeholder">חתמו כאן באמצעות האצבע, עט מגע או העכבר</div>
+              </div>
+              <div class="sig-toolbar">
+                <span class="field-hint" id="sig-status-hint">חתימה בתוך המסגרת תוטמע ישירות בעמוד החתום של ה־<bdi dir="ltr">PDF</bdi></span>
+                <button type="button" class="btn btn-subtle btn-sm" id="clear-sig-btn" onclick="clearSignaturePad()">
+                  <i data-lucide="eraser" width="15" height="15" aria-hidden="true"></i>
+                  <span>ניקוי חתימה</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="sig-type-container" hidden>
+              <label class="field-label" for="input-typed-sig">הקלידו שם מלא שישמש כחתימה רשמית</label>
+              <input class="field-input" type="text" id="input-typed-sig" oninput="onTypedSigInput()" placeholder="שם פרטי ושם משפחה">
+              <div class="typed-sig-preview" id="typed-sig-preview" aria-live="polite">—</div>
+            </div>
+
+            <span class="field-error" id="err-sig" aria-live="polite"></span>
+          </div>
+
+          <!-- Legal Confirmation Checkbox -->
+          <div class="field-group">
+            <label class="legal-check-box" id="legal-check-wrap" for="input-legal-agree">
+              <input type="checkbox" id="input-legal-agree" onchange="onFieldInput('agree')">
+              <span class="legal-check-text">
+                אני מאשר/ת שקראתי את תמצית ייפוי הכוח (והנוסח המלא בן <bdi dir="ltr">11</bdi> הסעיפים הזמין לעיון), מצהיר/ה שהפרטים שמילאתי נכונים, ומסמיך/ה את משרד עו״ד דרויש גבע לייצגני אך ורק בהליך מכרז <bdi dir="ltr">13/3.2022</bdi> ללא עלות (<bdi dir="ltr">0</bdi> ש״ח).
+              </span>
+            </label>
+            <span class="field-error" id="err-agree" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="generate-btn">
+            <i data-lucide="file-check-2" width="18" height="18" aria-hidden="true"></i>
+            <span id="generate-btn-text">הפקת ייפוי כוח חתום (<bdi dir="ltr">PDF</bdi>)</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Completion Screen (Device-Aware & Zero-Friction) -->
+      <section class="leaf-card completion-panel" id="completion-panel" hidden aria-labelledby="completion-heading">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <h2 class="section-head" id="completion-heading" style="margin: 0; border-bottom: none; flex: 1;">הקובץ מוכן — נותר רק לשלוח למייל</h2>
+          <button type="button" class="btn btn-subtle btn-sm" onclick="editFormAgain()">
+            <i data-lucide="pencil" width="15" height="15" aria-hidden="true"></i>
+            <span>עריכת פרטים</span>
+          </button>
+        </div>
+
+        <!-- 3-Step Visual Checklist -->
+        <ol class="steps-checklist" aria-label="צעדי ההשלמה">
+          <li class="step-item is-done" id="step-1">
+            <span class="step-badge" aria-hidden="true">✓</span>
+            <span><bdi dir="ltr">1.</bdi> פרטים וחתימה הוטמעו בנוסח המלא (<bdi dir="ltr">11</bdi> סעיפים)</span>
+          </li>
+          <li class="step-item is-done" id="step-2">
+            <span class="step-badge" aria-hidden="true">✓</span>
+            <span><bdi dir="ltr">2.</bdi> הקובץ נשמר במכשיר (<strong id="checklist-filename"><bdi dir="ltr">gefen-poa.pdf</bdi></strong>)</span>
+          </li>
+          <li class="step-item is-active" id="step-3">
+            <span class="step-badge" id="step-3-badge" aria-hidden="true">←</span>
+            <span id="step-3-text"><bdi dir="ltr">3.</bdi> לחצו לשליחת המייל לעו״ד עכשיו</span>
+          </li>
+        </ol>
+
+        <!-- Prominent Deadline Reminder -->
+        <div class="deadline-callout" role="status">
+          <strong>שימו לב:</strong> ההצטרפות לעתירה נרשמת <strong>רק לאחר לחיצה על ״שלח״</strong> באפליקציית המייל, עד <strong>רביעי <bdi dir="ltr">23.12.2026</bdi> בשעה <bdi dir="ltr">17:00</bdi></strong>.
+        </div>
+
+        <!-- Signed PDF Preview + Re-download -->
+        <div class="preview-box">
+          <div class="preview-meta">
+            <span class="filename-tag">
+              <i data-lucide="file-badge" width="15" height="15" aria-hidden="true"></i>
+              <span id="preview-filename-label"><bdi dir="ltr">gefen-poa.pdf</bdi></span>
+            </span>
+            <div class="preview-pager" role="group" aria-label="ניווט בעמודי התצוגה המקדימה">
+              <button type="button" class="btn btn-subtle btn-sm" id="prev-page-1-btn" onclick="showPreviewPage(1)">עמוד 1 (פרטים)</button>
+              <button type="button" class="btn btn-primary btn-sm" id="prev-page-2-btn" onclick="showPreviewPage(2)">עמוד 2 (חתימה)</button>
+            </div>
+          </div>
+
+          <div class="preview-frame">
+            <img id="pdf-preview-img" class="preview-img" alt="תצוגה מקדימה של עמוד ייפוי הכוח החתום">
+          </div>
+
+          <button type="button" class="btn btn-secondary btn-block btn-sm" id="redownload-btn" onclick="triggerPdfDownload()">
+            <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+            <span>הורדה חוזרת למכשיר</span>
+          </button>
+        </div>
+
+        <!-- Mobile Dispatch (navigator.canShare with files) -->
+        <div class="dispatch-block" id="mobile-dispatch" hidden>
+          <button type="button" class="btn btn-primary btn-block" id="mobile-share-btn" onclick="shareSignedPdfMobile()">
+            <i data-lucide="send" width="18" height="18" aria-hidden="true"></i>
+            <span>שליחת ה־<bdi dir="ltr">PDF</bdi> החתום באפליקציית המייל</span>
+          </button>
+
+          <div id="mobile-copy-toast" class="inline-toast" role="status" hidden>
+            <i data-lucide="check" width="15" height="15" aria-hidden="true"></i>
+            <span>כתובת העו״ד <bdi dir="ltr">office@darvish-geva.com</bdi> הועתקה ללוח — הדביקו בשדה ״אל״ במייל.</span>
+          </div>
+
+          <div class="secondary-link-row">
+            <a id="mobile-mailto-link" class="text-link" href="mailto:office@darvish-geva.com" onclick="markSendInitiated()">פתיחה באפליקציית מייל רגילה (<bdi dir="ltr">mailto:</bdi>)</a>
+          </div>
+        </div>
+
+        <!-- Desktop / Fallback Dispatch -->
+        <div class="dispatch-block" id="desktop-dispatch" hidden>
+          <div class="deadline-callout" style="margin-bottom: var(--space-xs); background: var(--primary-container); border-right-color: var(--primary);">
+            הקובץ <strong id="desktop-filename-bold"><bdi dir="ltr">gefen-poa.pdf</bdi></strong> ירד לתיקיית ההורדות במחשב. צרפו אותו כקובץ מצורף למייל המוכן מטה.
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="desktop-gmail-btn" onclick="openDesktopGmailDraft()">
+            <i data-lucide="mail" width="18" height="18" aria-hidden="true"></i>
+            <span>פתיחת טיוטת מייל ב־<bdi dir="ltr">Gmail</bdi> בדפדפן</span>
+          </button>
+
+          <div class="desktop-action-row">
+            <a id="desktop-mailto-link" class="btn btn-secondary btn-sm" href="mailto:office@darvish-geva.com" onclick="markSendInitiated()">
+              <i data-lucide="external-link" width="15" height="15" aria-hidden="true"></i>
+              <span>פתיחת אפליקציית המייל (<bdi dir="ltr">mailto:</bdi>)</span>
+            </a>
+            <button type="button" class="btn btn-subtle btn-sm" id="copy-lawyer-email-btn" onclick="copyLawyerEmail()">
+              <i data-lucide="copy" width="15" height="15" aria-hidden="true"></i>
+              <span id="copy-lawyer-label">העתקת כתובת העו״ד</span>
+            </button>
+          </div>
+
+          <div id="desktop-copy-toast" class="inline-toast" role="status" hidden>
+            <i data-lucide="check" width="15" height="15" aria-hidden="true"></i>
+            <span id="desktop-copy-toast-text">הועתק ללוח.</span>
+          </div>
+
+          <!-- Inline Ready-to-Paste Gmail Draft Helper -->
+          <div id="gmail-draft-box" class="gmail-draft-box" hidden>
+            <p class="subhead" style="margin: 0; font-size: 1rem;">טיוטת <bdi dir="ltr">Gmail</bdi> מוכנה להדבקה (<bdi dir="ltr">mail.google.com</bdi>)</p>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--on-surface-variant);">
+              נמען וגוף המייל הועתקו ללוח. פתחו את <bdi dir="ltr">mail.google.com</bdi> בלשונית חדשה, לחצו על ״כתיבה״ (Compose), הדביקו את השדות וגררו את <strong id="gmail-box-filename"><bdi dir="ltr">gefen-poa.pdf</bdi></strong> מתיקיית ההורדות:
+            </p>
+            <div class="draft-field-row">
+              <span class="draft-field-val"><strong>אל (To):</strong> <bdi dir="ltr">office@darvish-geva.com</bdi></span>
+              <button type="button" class="btn btn-subtle btn-sm" onclick="copyTextField('office@darvish-geva.com', 'כתובת העו״ד הועתקה')">העתק</button>
+            </div>
+            <div class="draft-field-row">
+              <span class="draft-field-val"><strong>עותק (CC):</strong> <bdi dir="ltr" id="draft-cc-val">—</bdi></span>
+              <button type="button" class="btn btn-subtle btn-sm" onclick="copyCcField()">העתק</button>
+            </div>
+            <div class="draft-field-row">
+              <span class="draft-field-val"><strong>נושא:</strong> <span id="draft-subject-val">—</span></span>
+              <button type="button" class="btn btn-subtle btn-sm" onclick="copySubjectField()">העתק</button>
+            </div>
+            <div class="draft-field-row" style="align-items: flex-start;">
+              <span class="draft-field-val" id="draft-body-val" style="white-space: pre-line;">—</span>
+              <button type="button" class="btn btn-subtle btn-sm" onclick="copyBodyField()">העתק גוף</button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="colleague-divider">
+
+        <!-- Colleague Recruitment Block -->
+        <div class="colleague-block" id="colleague-block">
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">גייסו כל ספק גפ״ן שאתם מכירים — גם אם אין לו תלונות כרגע</h3>
+          <p style="margin: 0; font-size: 0.94rem;">
+            החתימה היא ב־<bdi dir="ltr">0</bdi> ש״ח וללא שום התחייבות, והמטרה היא לעזור לכולם: להגן על ספקים מקנסות ושימועים, למנוע שינויים רטרואקטיביים במכרז החדש, ולשמור על המשך עבודה הוגן לצד פשרת ביניים לספקים חדשים. כשעומדים <bdi dir="ltr">500+</bdi> ספקים מאחורי העתירה — בג״ץ והכנסת סופרים אותנו.
+          </p>
+
+          <div class="colleague-actions">
+            <a id="wa-share-link" class="btn btn-positive btn-sm" href="whatsapp://send?text=">
+              <i data-lucide="message-circle" width="16" height="16" aria-hidden="true"></i>
+              <span>שיתוף מהיר בוואטסאפ</span>
+            </a>
+            <button type="button" class="btn btn-secondary btn-sm" id="copy-wa-msg-btn" onclick="copyColleagueMessage()">
+              <i data-lucide="copy" width="16" height="16" aria-hidden="true"></i>
+              <span id="copy-wa-msg-label">העתקת הודעה מוכנה</span>
+            </button>
+          </div>
+          <div id="wa-copy-toast" class="inline-toast" style="margin-top: var(--space-sm);" role="status" hidden>
+            <i data-lucide="check" width="15" height="15" aria-hidden="true"></i>
+            <span>ההודעה הועתקה ללוח — הדביקו לקבוצות ולקולגות בוואטסאפ.</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Secondary Column: Legal Plain-Language Translation + Collapsible FAQ -->
+    <aside class="side-col" aria-label="מידע משפטי ושאלות נפוצות">
+
+      <section class="leaf-card" aria-labelledby="translation-heading">
+        <h2 class="section-head" id="translation-heading">תרגום משפטי בגובה העיניים</h2>
+        <p style="margin: 0 0 var(--space-md) 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+          למה מופיעים בנוסח סעיפים שנשמעים רחבים? זהו נוסח ליטיגציה סטנדרטי בישראל, אך <strong>הפתיח מגביל הכול למכרז <bdi dir="ltr">13/3.2022</bdi> בלבד</strong>:
+        </p>
+        <ul class="translation-list">
+          <li>
+            <span class="translation-term">״הליך מול משרד החינוך בקשר למכרז <bdi dir="ltr">13/3.2022</bdi>״</span>
+            מחסום הגבול של ייפוי הכוח: עורכי הדין אינם מוסמכים לטפל בשום חוזה, תביעה או עניין עסקי אחר שלכם שאינו קשור למכרז גפ״ן.
+          </li>
+          <li>
+            <span class="translation-term">״גישור, בוררות או פשרה״ (סעיפים <bdi dir="ltr">6–7</bdi>)</span>
+            מאפשר לעורכי הדין להסכים להסדר ביניים מיטיב מול המדינה או בהמלצת שופטי בג״ץ — למשל הקפאת המכרז החדש ושילוב ספקים חדשים.
+          </li>
+          <li>
+            <span class="translation-term">״הוצאה לפועל ורשמים״ (סעיפים <bdi dir="ltr">8, 11</bdi>)</span>
+            נוסח טכני קבוע בטופסי ייפוי כוח של לשכת עורכי הדין כדי לאפשר קבלת מידע מרשם החברות/עמותות או אכיפת צו שיפוטי בעתירה, ותו לא.
+          </li>
+        </ul>
+      </section>
+
+      <section class="leaf-card" aria-labelledby="faq-heading">
+        <h2 class="section-head" id="faq-heading">שאלות ותשובות</h2>
+        <div class="faq-list" id="faq-list">
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a-1" onclick="toggleFaq(this)">
+              <span>אם אחתום ולא תרמתי כסף, יגיע אליי חשבון בהמשך?</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="faq-icon" aria-hidden="true"></i>
+            </button>
+            <div id="faq-a-1" class="faq-body" hidden>
+              לא, חד־משמעית. החתימה היא ב־<bdi dir="ltr">0</bdi> ש״ח ללא שום עלות או התחייבות כספית — לא היום ולא בעתיד. משקל החתימה של מי שלא תרם זהה לחלוטין לזה של מי שתרם.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a-2" onclick="toggleFaq(this)">
+              <span>האם בג״ץ עלול לחייב אותי אישית בהוצאות משפט?</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="faq-icon" aria-hidden="true"></i>
+            </button>
+            <div id="faq-a-2" class="faq-body" hidden>
+              בשקיפות מלאה: בדין הישראלי פסיקת הוצאות נתונה לשיקול דעת בית המשפט, אך לפי הנוהג והפסיקה רבי השנים בבג״ץ, בית המשפט אינו נוטה להטיל הוצאות על עותרים ציבוריים הפועלים בתום לב. כשניצבים מאחורי העתירה מאות ספקים, כל חשיפה תיאורטית הופכת לזניחה.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a-3" onclick="toggleFaq(this)">
+              <span>אם נקפיא את המכרז החדש, נישאר בלי עבודה בשנה הבאה?</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="faq-icon" aria-hidden="true"></i>
+            </button>
+            <div id="faq-a-3" class="faq-body" hidden>
+              ממש לא. מערכת גפ״ן מנהלת תקציב חינוכי מערכתי של כ־<bdi dir="ltr">3</bdi> מיליארד ש״ח שבתי הספר חייבים לממש. הבקשה לצו ביניים נועדה לאפשר המשך עבודה שוטף תחת תנאי המכרז הקודם (ללא ההחמרות הרטרואקטיביות על מדריכים ומנגנון הקנסות), לצד פשרת ביניים לספקים חדשים.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a-4" onclick="toggleFaq(this)">
+              <span>מי עומד מאחורי המהלך ומה האינטרס?</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="faq-icon" aria-hidden="true"></i>
+            </button>
+            <div id="faq-a-4" class="faq-body" hidden>
+              נציגות מתנדבת של ספקי גפ״ן הפועלת ללא אינטרס מסחרי או מפלגתי, שכבר הובילה בהתנדבות הגשת מענה לשימוע ו־<bdi dir="ltr">4,000</bdi> שאלות הבהרה למשרד החינוך, בליווי משרד עו״ד דרויש גבע (<bdi dir="ltr">office@darvish-geva.com</bdi>). הקובץ החתום נשלח ישירות מכם למשרד עורכי הדין.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a-5" onclick="toggleFaq(this)">
+              <span>לא קיבלתי קנס עד היום — למה חשוב שאחתום דווקא עכשיו?</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="faq-icon" aria-hidden="true"></i>
+            </button>
+            <div id="faq-a-5" class="faq-body" hidden>
+              מכרז תשפ״ח החדש מקשיח רטרואקטיבית תנאי סף של מדריכים וחושף כל ספק לקנסות של <bdi dir="ltr">10,000–45,000</bdi> ש״ח על איחורי דיווח או שינויי לו״ז בית־ספריים. בנוסף, <bdi dir="ltr">500+</bdi> ספקים יחד יוצרים הגנה קבוצתית שמשרד החינוך ובג״ץ מתייחסים אליה ככשל מערכתי, ולא כתיק בודד.
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <span>נציגות מתנדבת של ספקי גפ״ן • ייצוג משפטי: משרד עו״ד דרויש גבע (<bdi dir="ltr">office@darvish-geva.com</bdi>)</span>
+    <span>הפקת ה־<bdi dir="ltr">PDF</bdi> מתבצעת מקומית במכשירך ללא שמירת מידע בשרת</span>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    const LAWYER_EMAIL = `office@darvish-geva.com`;
+    const DEADLINE_ISO = `2026-12-23T17:00:00+02:00`;
+
+    const POA_TITLE = `ייפוי כוח`;
+    const POA_PREAMBLE_2 = `מבלי לפגוע בכלליות המינוי הנ"ל, יהיו באי כוחי רשאים לעשות ולפעול בשמי ובמקומי בכל הפעולות הבאות, כולן או מקצתן הכל בקשר לעניין הנ"ל ולכל הנובע ממנו, לפי שיקול דעתם, כדלקמן:`;
+    const POA_CLAUSES = [
+      `לחתום על ולהגיש בשמי תביעה או תביעה שכנגד במסגרת ההליך, וכל בקשה, הגנה, התנגדות, בקשה למתן רשות לערער, ערעור, דיון נוסף, הודעה, טענה, השגה, ערר, או הליך אחר הנוגע או הנובע מההליך, בפני כל ערכאה שיפוטית וללא יוצא מן הכלל.`,
+      `לפנות בשמי ובמקומי למשרד החינוך, לוועדת המכרזים ולכל גורם מטעמם בכל עניין הנוגע להליך, לרבות הגשת שאלות הבהרה, השגות, פניות ובקשות, הגשת בקשות לעיון במסמכי המכרז, בהצעות ובהחלטות ועדת המכרזים בהתאם לתקנות חובת המכרזים, התשנ"ג-\u200E1993\u200E, השתתפות בישיבות ובשימועים, וקבלת כל מסמך, מידע או הודעה בקשר להליך.`,
+      `לבקש ולקבל כל חוות דעת הנוגעת להליך.`,
+      `לייצגני ולהופיע בשמי ובמקומי בקשר להליך בפני כל ערכאה שיפוטית, בתי הדין למיניהם, רשויות ממשלתיות, לרבות משרד החינוך וועדת המכרזים שלו, עיריות, מועצות מקומיות ו/או כל רשות אחרת, עד לערכאתם העליונה, ככל שהדברים נוגעים להליך.`,
+      `לנקוט בכל הפעולות הכרוכות בייצוג האמור והמותרות על-פי סדרי הדין ובכללם הזמנת עדים ומינוי מומחים.`,
+      `למסור כל עניין הנובע מההליך לבוררות ולחתום על הסכם בוררות; למסור כל עניין הנובע מההליך להליך גישור או להליך אלטרנטיבי אחר לפתרון סכסוכים, ולהופיע בשמי בהליך כאמור, לפי שיקול דעתו של בא כוחי.`,
+      `להתפשר בכל עניין הנוגע או הנובע מההליך ולחתום על הסכם פשרה, בבית המשפט או מחוצה לו.`,
+      `לנקוט בכל פעולה הדרושה לצורך ביצוע פסק-דין או החלטה או צו הנוגעים להליך, לרבות דרישת צווי מכירה או פקודות מאסר או נקיטה בכל פעולה אחרת המותרת על-פי חוק ההוצאה לפועל, תשכ"ז-\u200E1967\u200E, ותקנותיו.`,
+      `לנקוט בכל הפעולות ולחתום על כל מסמך בלי יוצא מן הכלל שבא כוחי ימצא לנכון בכל עניין הנוגע להליך.`,
+      `לבקש ולקבל מידע ומסמכים הנוגעים להליך שיש לי זכאות לקבלם על-פי דין מכל מאגר מידע של רשות כלשהי.`,
+      `לייצגני ולהופיע בשמי ובמקומי בפני רשמים ממשלתיים, לרבות, אך לא רק, רשם החברות והשותפויות, רשם העמותות וההקדשות, רשם האגודות השיתופיות, רשם המקרקעין, רשם לענייני ירושה, לחתום בשמי ובמקומי על כל בקשה או מסמך אחר בקשר לרישום גוף משפטי, לטפל ברישומו או מחיקתו של כל גוף משפטי ולטפל בכל דבר הנוגע לו ולבצע כל פעולה בקשר לאותו גוף משפטי.`
+    ];
+    const POA_CLOSING_1 = `הכתוב דלעיל ביחיד יכלול את הרבים ולהפך.`;
+
+    const HEBREW_MONTHS = [
+      `ינואר`, `פברואר`, `מרץ`, `אפריל`, `מאי`, `יוני`,
+      `יולי`, `אוגוסט`, `ספטמבר`, `אוקטובר`, `נובמבר`, `דצמבר`
+    ];
+
+    let sigMode = 'draw';
+    let hasDrawnSig = false;
+    let isDrawing = false;
+    let lastPt = null;
+    let generatedPdfBlob = null;
+    let generatedPdfUrl = null;
+    let generatedFilename = `gefen-poa.pdf`;
+    let previewDataUrls = [];
+    let currentPreviewPage = 2;
+    let lastSubmissionData = null;
+
+    /* Countdown Timer */
+    function updateCountdown() {
+      const target = new Date(DEADLINE_ISO).getTime();
+      const now = Date.now();
+      const diff = target - now;
+
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMins = document.getElementById('cd-mins');
+      const elSecs = document.getElementById('cd-secs');
+      const elStatus = document.getElementById('countdown-status');
+
+      if (!elDays || !elHours || !elMins || !elSecs) return;
+
+      if (diff <= 0) {
+        elDays.textContent = `00`;
+        elHours.textContent = `00`;
+        elMins.textContent = `00`;
+        elSecs.textContent = `00`;
+        if (elStatus) elStatus.textContent = `מועד הסגירה הרשמי (23.12.2026 ב-17:00) חלף — ניתן ליצור קשר ישיר עם משרד עוה"ד.`;
+        return;
+      }
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      elDays.textContent = String(d).padStart(2, '0');
+      elHours.textContent = String(h).padStart(2, '0');
+      elMins.textContent = String(m).padStart(2, '0');
+      elSecs.textContent = String(s).padStart(2, '0');
+    }
+
+    /* Live Legal Text & Accordions */
+    function toggleFullPoa() {
+      const panel = document.getElementById('full-poa-panel');
+      const btn = document.getElementById('toggle-full-poa-btn');
+      const label = document.getElementById('toggle-full-poa-label');
+      if (!panel || !btn) return;
+
+      const isHidden = panel.hasAttribute('hidden');
+      if (isHidden) {
+        panel.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (label) label.textContent = `סגירת הנוסח המלא (11 סעיפים)`;
+      } else {
+        panel.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+        if (label) label.textContent = `קריאת הנוסח המלא (11 סעיפים)`;
+      }
+    }
+
+    function toggleFaq(btn) {
+      if (!btn) return;
+      const targetId = btn.getAttribute('aria-controls');
+      const body = targetId ? document.getElementById(targetId) : null;
+      if (!body) return;
+
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (expanded) {
+        body.setAttribute('hidden', '');
+      } else {
+        body.removeAttribute('hidden');
+      }
+    }
+
+    function syncLivePoaPreview() {
+      const nameVal = (document.getElementById('input-name')?.value || '').trim();
+      const idVal = (document.getElementById('input-id')?.value || '').trim();
+      const elName = document.getElementById('poa-live-name');
+      const elId = document.getElementById('poa-live-id');
+      const elDate = document.getElementById('poa-live-date');
+
+      if (elName) elName.textContent = nameVal || `______________`;
+      if (elId) elId.innerHTML = `<bdi dir="ltr">${escapeHtml(idVal || `___________`)}</bdi>`;
+      if (elDate) {
+        const now = new Date();
+        elDate.textContent = `${now.getDate()} בחודש ${HEBREW_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* Form Input Handlers & State Persistence */
+    function onIdInput(inputEl) {
+      if (!inputEl) return;
+      const cleaned = inputEl.value.replace(/\D/g, '').slice(0, 9);
+      if (inputEl.value !== cleaned) inputEl.value = cleaned;
+      onFieldInput('id');
+    }
+
+    function onFieldInput(fieldKey) {
+      clearFieldError(fieldKey);
+      syncLivePoaPreview();
+      persistStateDebounced();
+    }
+
+    function onTypedSigInput() {
+      const inp = document.getElementById('input-typed-sig');
+      const prev = document.getElementById('typed-sig-preview');
+      if (prev && inp) {
+        const val = inp.value.trim();
+        prev.textContent = val || `—`;
+      }
+      clearFieldError('sig');
+      persistStateDebounced();
+    }
+
+    function clearFieldError(key) {
+      const errMap = {
+        name: ['err-name', 'input-name'],
+        id: ['err-id', 'input-id'],
+        address: ['err-address', 'input-address'],
+        email: ['err-email', 'input-email'],
+        field: ['err-field', 'input-field'],
+        sig: ['err-sig', 'sig-pad-wrap'],
+        agree: ['err-agree', 'legal-check-wrap']
+      };
+      const pair = errMap[key];
+      if (!pair) return;
+      const errEl = document.getElementById(pair[0]);
+      const inpEl = document.getElementById(pair[1]);
+      if (errEl) errEl.textContent = ``;
+      if (inpEl) inpEl.classList.remove('is-invalid');
+      const alertEl = document.getElementById('form-alert');
+      if (alertEl) alertEl.setAttribute('hidden', '');
+    }
+
+    function setFieldError(key, msg) {
+      const errMap = {
+        name: ['err-name', 'input-name'],
+        id: ['err-id', 'input-id'],
+        address: ['err-address', 'input-address'],
+        email: ['err-email', 'input-email'],
+        sig: ['err-sig', 'sig-pad-wrap'],
+        agree: ['err-agree', 'legal-check-wrap']
+      };
+      const pair = errMap[key];
+      if (!pair) return;
+      const errEl = document.getElementById(pair[0]);
+      const inpEl = document.getElementById(pair[1]);
+      if (errEl) errEl.textContent = msg;
+      if (inpEl) inpEl.classList.add('is-invalid');
+    }
+
+    /* Signature Canvas Setup */
+    function initSignaturePad() {
+      const canvas = document.getElementById('sig-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      function resizeCanvas(preserve) {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        let snapshot = null;
+        if (preserve && hasDrawnSig) {
+          snapshot = canvas.toDataURL();
+        }
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = '#14213d';
+
+        if (snapshot) {
+          const img = new Image();
+          img.onload = function() {
+            ctx.drawImage(img, 0, 0, rect.width, rect.height);
+          };
+          img.src = snapshot;
+        }
+      }
+
+      resizeCanvas(false);
+      window.addEventListener('resize', function() {
+        resizeCanvas(true);
+      });
+
+      function getPos(evt) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: evt.clientX - rect.left,
+          y: evt.clientY - rect.top
+        };
+      }
+
+      canvas.addEventListener('pointerdown', function(evt) {
+        if (sigMode !== 'draw') return;
+        evt.preventDefault();
+        if (canvas.setPointerCapture) {
+          try { canvas.setPointerCapture(evt.pointerId); } catch (_) {}
+        }
+        isDrawing = true;
+        lastPt = getPos(evt);
+        ctx.beginPath();
+        ctx.arc(lastPt.x, lastPt.y, 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#14213d';
+        ctx.fill();
+        markDrawnSig();
+      });
+
+      canvas.addEventListener('pointermove', function(evt) {
+        if (!isDrawing || sigMode !== 'draw') return;
+        evt.preventDefault();
+        const pt = getPos(evt);
+        ctx.beginPath();
+        ctx.moveTo(lastPt.x, lastPt.y);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+        lastPt = pt;
+        markDrawnSig();
+      });
+
+      function endStroke(evt) {
+        if (!isDrawing) return;
+        isDrawing = false;
+        lastPt = null;
+        if (evt && canvas.releasePointerCapture) {
+          try { canvas.releasePointerCapture(evt.pointerId); } catch (_) {}
+        }
+      }
+
+      canvas.addEventListener('pointerup', endStroke);
+      canvas.addEventListener('pointercancel', endStroke);
+    }
+
+    function markDrawnSig() {
+      hasDrawnSig = true;
+      const ph = document.getElementById('sig-placeholder');
+      if (ph) ph.setAttribute('hidden', '');
+      clearFieldError('sig');
+    }
+
+    function clearSignaturePad() {
+      const canvas = document.getElementById('sig-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.restore();
+        }
+      }
+      hasDrawnSig = false;
+      const ph = document.getElementById('sig-placeholder');
+      if (ph) ph.removeAttribute('hidden');
+      clearFieldError('sig');
+    }
+
+    function setSigMode(mode) {
+      sigMode = mode === 'type' ? 'type' : 'draw';
+      const tabDraw = document.getElementById('tab-sig-draw');
+      const tabType = document.getElementById('tab-sig-type');
+      const drawWrap = document.getElementById('sig-draw-container');
+      const typeWrap = document.getElementById('sig-type-container');
+
+      if (tabDraw && tabType) {
+        tabDraw.classList.toggle('is-active', sigMode === 'draw');
+        tabType.classList.toggle('is-active', sigMode === 'type');
+        tabDraw.setAttribute('aria-selected', sigMode === 'draw' ? 'true' : 'false');
+        tabType.setAttribute('aria-selected', sigMode === 'type' ? 'true' : 'false');
+      }
+      if (drawWrap && typeWrap) {
+        if (sigMode === 'draw') {
+          drawWrap.removeAttribute('hidden');
+          typeWrap.setAttribute('hidden', '');
+          requestAnimationFrame(function() {
+            window.dispatchEvent(new Event('resize'));
+          });
+        } else {
+          drawWrap.setAttribute('hidden', '');
+          typeWrap.removeAttribute('hidden');
+          const typedInp = document.getElementById('input-typed-sig');
+          const nameInp = document.getElementById('input-name');
+          if (typedInp && !typedInp.value.trim() && nameInp && nameInp.value.trim()) {
+            typedInp.value = nameInp.value.trim();
+            onTypedSigInput();
+          }
+        }
+      }
+      clearFieldError('sig');
+      persistStateDebounced();
+    }
+
+    /* Validation */
+    function validateForm() {
+      const name = (document.getElementById('input-name')?.value || '').trim();
+      const taxId = (document.getElementById('input-id')?.value || '').trim();
+      const address = (document.getElementById('input-address')?.value || '').trim();
+      const email = (document.getElementById('input-email')?.value || '').trim();
+      const activityField = (document.getElementById('input-field')?.value || '').trim();
+      const typedSig = (document.getElementById('input-typed-sig')?.value || '').trim();
+      const agreed = Boolean(document.getElementById('input-legal-agree')?.checked);
+
+      let valid = true;
+      let firstInvalidEl = null;
+
+      function flag(key, elId, msg) {
+        valid = false;
+        setFieldError(key, msg);
+        if (!firstInvalidEl) firstInvalidEl = document.getElementById(elId);
+      }
+
+      if (name.length < 2) {
+        flag('name', 'input-name', `נא להזין שם מלא או שם עסק מורשה (לפחות 2 תווים).`);
+      }
+
+      if (!/^\d{8,9}$/.test(taxId)) {
+        flag('id', 'input-id', `נא להזין מספר ת.ז., עוסק מורשה או ח.פ. תקין (8 עד 9 ספרות).`);
+      }
+
+      if (address.length < 5) {
+        flag('address', 'input-address', `נא להזין כתובת מגורים או עסק מלאה (רחוב, מספר ועיר).`);
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        flag('email', 'input-email', `נא להזין כתובת אימייל תקינה לקבלת העתק.`);
+      }
+
+      if (sigMode === 'draw' && !hasDrawnSig) {
+        flag('sig', 'sig-pad-wrap', `נא לחתום בתוך המסגרת (או לעבור לחלופת גיבוי בהקלדת שם מלא).`);
+      } else if (sigMode === 'type' && typedSig.length < 2) {
+        flag('sig', 'input-typed-sig', `נא להקליד שם מלא בשדה החתימה החלופית.`);
+      }
+
+      if (!agreed) {
+        flag('agree', 'input-legal-agree', `יש לסמן אישור משפטי לפני הפקת המסמך.`);
+      }
+
+      if (!valid) {
+        const alertEl = document.getElementById('form-alert');
+        if (alertEl) {
+          alertEl.textContent = `יש להשלים או לתקן את השדות המסומנים לפני הפקת ייפוי הכוח.`;
+          alertEl.removeAttribute('hidden');
+        }
+        if (firstInvalidEl && typeof firstInvalidEl.scrollIntoView === 'function') {
+          firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return null;
+      }
+
+      return {
+        name,
+        taxId,
+        address,
+        email,
+        activityField,
+        sigMode,
+        typedSig
+      };
+    }
+
+    /* High-DPI RTL-safe Canvas Rendering + Pure-JS Binary PDF 1.4 Generator */
+    function wrapRtlLines(ctx, text, maxWidth) {
+      const words = text.split(' ');
+      const lines = [];
+      let current = '';
+      for (let i = 0; i < words.length; i++) {
+        const testLine = current ? `${current} ${words[i]}` : words[i];
+        if (ctx.measureText(testLine).width > maxWidth && current) {
+          lines.push(current);
+          current = words[i];
+        } else {
+          current = testLine;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function createA4Canvas() {
+      const c = document.createElement('canvas');
+      c.width = 1240;
+      c.height = 1754;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, c.width, c.height);
+      return { canvas: c, ctx: ctx };
+    }
+
+    function drawPageHeader(ctx, pageNum, totalPages) {
+      ctx.fillStyle = '#14213d';
+      ctx.fillRect(0, 0, 1240, 26);
+      ctx.fillStyle = '#b08d57';
+      ctx.fillRect(0, 26, 1240, 5);
+
+      ctx.save();
+      ctx.direction = 'ltr';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#4f5360';
+      ctx.font = '500 18px Heebo, Arial, sans-serif';
+      ctx.fillText(`עמוד ${pageNum} מתוך ${totalPages}`, 85, 1715);
+      ctx.restore();
+
+      ctx.save();
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#4f5360';
+      ctx.font = '500 18px Heebo, Arial, sans-serif';
+      ctx.fillText(`מכרז מס' \u200E13/3.2022\u200E — משרד עו"ד דרויש גבע (\u200Eoffice@darvish-geva.com\u200E)`, 1155, 1715);
+      ctx.restore();
+
+      ctx.strokeStyle = '#d9cfb8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(85, 1682);
+      ctx.lineTo(1155, 1682);
+      ctx.stroke();
+    }
+
+    function renderPoaPages(data) {
+      const now = new Date();
+      const dayNum = now.getDate();
+      const monthName = HEBREW_MONTHS[now.getMonth()];
+      const yearNum = now.getFullYear();
+      const dateStr = `\u200E${String(dayNum).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')}.${yearNum}\u200E`;
+      const timeStr = `\u200E${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}\u200E`;
+
+      const preamble1 = `אני הח"מ ${data.name}, ת.ז./ע.מ./ח.פ. מס' \u200E${data.taxId}\u200E, מכתובת ${data.address}, דוא"ל \u200E${data.email}\u200E, ממנה בזה עורכי הדין רותם דרויש ו/או רון גבע ממשרד דרויש גבע, משרד עורכי דין, כולם יחד וכל אחד מהם לחוד - להיות באי כוחי בכל הנוגע לטיפול אל מול משרד החינוך, ועדת המכרזים שלו וכל גורם מטעמם בקשר למכרז מס' \u200E13/3.2022\u200E – מאגר ספקי תוכניות ומענים עבור מערכת החינוך, לרבות השתתפותי בו, הליכי ההבהרות, ההשגות והפניות בקשר אליו, וכל הליך הנוגע או הנובע מהמכרז ("ההליך").`;
+
+      const pages = [];
+      let p1 = createA4Canvas();
+      let ctx = p1.ctx;
+      let y = 92;
+      const rightX = 1150;
+      const maxW = 1060;
+
+      /* Title */
+      ctx.save();
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#14213d';
+      ctx.font = '700 44px "Frank Ruhl Libre", David, serif';
+      ctx.fillText(POA_TITLE, 620, y);
+      y += 32;
+      ctx.fillStyle = '#4f5360';
+      ctx.font = '500 21px Heebo, Arial, sans-serif';
+      ctx.fillText(`עתירת ספקי גפ"ן לבג"ץ — מכרז מס' \u200E13/3.2022\u200E`, 620, y);
+      ctx.restore();
+
+      y += 28;
+      /* Signer Summary Box */
+      const boxTop = y;
+      const boxHeight = data.activityField ? 156 : 124;
+      ctx.fillStyle = '#f7f4ec';
+      ctx.fillRect(90, boxTop, 1060, boxHeight);
+      ctx.strokeStyle = '#b08d57';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(90, boxTop, 1060, boxHeight);
+
+      ctx.save();
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#1c1f26';
+      ctx.font = '600 21px Heebo, Arial, sans-serif';
+      ctx.fillText(`שם החותם / העסק: ${data.name}`, 1130, boxTop + 36);
+      ctx.fillText(`מספר ת.ז. / ע.מ. / ח.פ.: \u200E${data.taxId}\u200E`, 530, boxTop + 36);
+      ctx.font = '400 20px Heebo, Arial, sans-serif';
+      ctx.fillText(`כתובת: ${data.address}`, 1130, boxTop + 72);
+      ctx.fillText(`דוא"ל לזיהוי ו-CC: \u200E${data.email}\u200E`, 1130, boxTop + 106);
+      if (data.activityField) {
+        ctx.fillText(`תחום פעילות בגפ"ן: ${data.activityField}`, 1130, boxTop + 140);
+      }
+      ctx.restore();
+
+      y = boxTop + boxHeight + 40;
+
+      /* Helper to draw RTL wrapped paragraph across pages */
+      function drawParagraph(text, fontStr, lineH, gapAfter) {
+        ctx.save();
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#1c1f26';
+        ctx.font = fontStr;
+        const lines = wrapRtlLines(ctx, text, maxW);
+        for (let i = 0; i < lines.length; i++) {
+          if (y > 1610) {
+            pages.push(p1.canvas);
+            p1 = createA4Canvas();
+            ctx = p1.ctx;
+            ctx.direction = 'rtl';
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#1c1f26';
+            ctx.font = fontStr;
+            y = 100;
+          }
+          ctx.fillText(lines[i], rightX, y);
+          y += lineH;
+        }
+        ctx.restore();
+        y += gapAfter;
+      }
+
+      drawParagraph(preamble1, '400 21px Heebo, Arial, sans-serif', 32, 12);
+      drawParagraph(POA_PREAMBLE_2, '400 21px Heebo, Arial, sans-serif', 32, 16);
+
+      /* Clauses 1-11 */
+      for (let idx = 0; idx < POA_CLAUSES.length; idx++) {
+        const clausePrefix = `\u200E${idx + 1}.\u200E `;
+        const fullClause = `${clausePrefix}${POA_CLAUSES[idx]}`;
+        ctx.save();
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#1c1f26';
+        ctx.font = '400 20px Heebo, Arial, sans-serif';
+        const lines = wrapRtlLines(ctx, fullClause, maxW - 12);
+        const neededH = lines.length * 30 + 10;
+        if (y + neededH > 1620) {
+          ctx.restore();
+          pages.push(p1.canvas);
+          p1 = createA4Canvas();
+          ctx = p1.ctx;
+          y = 100;
+          ctx.save();
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#1c1f26';
+          ctx.font = '400 20px Heebo, Arial, sans-serif';
+        }
+        for (let l = 0; l < lines.length; l++) {
+          ctx.fillText(lines[l], rightX, y);
+          y += 30;
+        }
+        ctx.restore();
+        y += 10;
+      }
+
+      /* Closing + Signature Box — keep together on current or new page */
+      if (y + 320 > 1620) {
+        pages.push(p1.canvas);
+        p1 = createA4Canvas();
+        ctx = p1.ctx;
+        y = 110;
+      }
+
+      y += 10;
+      drawParagraph(POA_CLOSING_1, '400 20px Heebo, Arial, sans-serif', 30, 8);
+      const closing2 = `ולראיה באתי על החתום ביום \u200E${dayNum}\u200E בחודש ${monthName} \u200E${yearNum}\u200E :`;
+      drawParagraph(closing2, '700 22px Heebo, Arial, sans-serif', 34, 18);
+
+      /* Official Signature Block */
+      const sigBoxTop = y;
+      const sigBoxH = 210;
+      ctx.fillStyle = '#fffdf8';
+      ctx.fillRect(90, sigBoxTop, 1060, sigBoxH);
+      ctx.strokeStyle = '#14213d';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(90, sigBoxTop, 1060, sigBoxH);
+
+      /* Signature graphic or typed fallback on left/center */
+      if (data.sigMode === 'draw') {
+        const srcCanvas = document.getElementById('sig-canvas');
+        if (srcCanvas) {
+          const targetW = 380;
+          const targetH = 140;
+          ctx.drawImage(srcCanvas, 130, sigBoxTop + 20, targetW, targetH);
+        }
+      } else {
+        ctx.save();
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#14213d';
+        ctx.font = 'italic 700 38px "Frank Ruhl Libre", David, serif';
+        ctx.fillText(data.typedSig, 320, sigBoxTop + 105);
+        ctx.restore();
+      }
+
+      ctx.strokeStyle = '#b08d57';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(130, sigBoxTop + 165);
+      ctx.lineTo(510, sigBoxTop + 165);
+      ctx.stroke();
+
+      ctx.save();
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#4f5360';
+      ctx.font = '500 17px Heebo, Arial, sans-serif';
+      ctx.fillText(`חתימת המייפה`, 320, sigBoxTop + 190);
+      ctx.restore();
+
+      /* Metadata column on right inside signature box */
+      ctx.save();
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#14213d';
+      ctx.font = '700 20px Heebo, Arial, sans-serif';
+      ctx.fillText(`אישור פרטי החותם:`, 1120, sigBoxTop + 44);
+      ctx.fillStyle = '#1c1f26';
+      ctx.font = '400 19px Heebo, Arial, sans-serif';
+      ctx.fillText(`שם מלא / עסק: ${data.name}`, 1120, sigBoxTop + 82);
+      ctx.fillText(`ת.ז. / ע.מ. / ח.פ.: \u200E${data.taxId}\u200E`, 1120, sigBoxTop + 116);
+      ctx.fillText(`תאריך ושעת הפקה: ${dateStr} בשעה ${timeStr}`, 1120, sigBoxTop + 150);
+      ctx.fillStyle = '#2d5a4a';
+      ctx.font = '600 18px Heebo, Arial, sans-serif';
+      ctx.fillText(`מוגבל למכרז \u200E13/3.2022\u200E בלבד • עלות: \u200E0\u200E ש"ח`, 1120, sigBoxTop + 186);
+      ctx.restore();
+
+      pages.push(p1.canvas);
+
+      for (let p = 0; p < pages.length; p++) {
+        drawPageHeader(pages[p].getContext('2d'), p + 1, pages.length);
+      }
+
+      return pages;
+    }
+
+    function base64ToUint8Array(base64) {
+      const bin = atob(base64);
+      const len = bin.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    function buildPdfBlobFromCanvases(canvases) {
+      const encoder = new TextEncoder();
+      const chunks = [];
+      let byteOffset = 0;
+      const offsets = [];
+
+      function pushBytes(u8) {
+        chunks.push(u8);
+        byteOffset += u8.length;
+      }
+      function pushStr(str) {
+        pushBytes(encoder.encode(str));
+      }
+
+      pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+
+      const pageCount = canvases.length;
+      const totalObjects = 2 + pageCount * 3;
+      const pageKidsRefs = [];
+      for (let i = 0; i < pageCount; i++) {
+        pageKidsRefs.push(`${3 + i * 3} 0 R`);
+      }
+
+      /* Obj 1: Catalog */
+      offsets[1] = byteOffset;
+      pushStr(`1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n`);
+
+      /* Obj 2: Pages */
+      offsets[2] = byteOffset;
+      pushStr(`2 0 obj\n<< /Type /Pages /Kids [ ${pageKidsRefs.join(' ')} ] /Count ${pageCount} >>\nendobj\n`);
+
+      /* Pages, Contents, Images */
+      for (let i = 0; i < pageCount; i++) {
+        const pageObjNum = 3 + i * 3;
+        const contentObjNum = 4 + i * 3;
+        const imgObjNum = 5 + i * 3;
+        const c = canvases[i];
+
+        const dataUrl = c.toDataURL('image/jpeg', 0.90);
+        const jpegBytes = base64ToUint8Array(dataUrl.split(',')[1]);
+
+        offsets[pageObjNum] = byteOffset;
+        pushStr(
+          `${pageObjNum} 0 obj\n` +
+          `<< /Type /Page /Parent 2 0 R /MediaBox [ 0 0 595.28 841.89 ] ` +
+          `/Resources << /XObject << /Im${i} ${imgObjNum} 0 R >> >> ` +
+          `/Contents ${contentObjNum} 0 R >>\nendobj\n`
+        );
+
+        const streamCmd = `q\n595.28 0 0 841.89 0 0 cm\n/Im${i} Do\nQ\n`;
+        offsets[contentObjNum] = byteOffset;
+        pushStr(
+          `${contentObjNum} 0 obj\n<< /Length ${streamCmd.length} >>\nstream\n${streamCmd}endstream\nendobj\n`
+        );
+
+        offsets[imgObjNum] = byteOffset;
+        pushStr(
+          `${imgObjNum} 0 obj\n` +
+          `<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} ` +
+          `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\n` +
+          `stream\n`
+        );
+        pushBytes(jpegBytes);
+        pushStr(`\nendstream\nendobj\n`);
+      }
+
+      const xrefOffset = byteOffset;
+      pushStr(`xref\n0 ${totalObjects + 1}\n`);
+      pushStr(`0000000000 65535 f \n`);
+      for (let id = 1; id <= totalObjects; id++) {
+        pushStr(`${String(offsets[id]).padStart(10, '0')} 00000 n \n`);
+      }
+
+      pushStr(`trailer\n<< /Size ${totalObjects + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    /* Form Submission */
+    async function handleFormSubmit(evt) {
+      if (evt) evt.preventDefault();
+      const data = validateForm();
+      if (!data) return;
+
+      const btn = document.getElementById('generate-btn');
+      const btnText = document.getElementById('generate-btn-text');
+      if (btn) btn.disabled = true;
+      if (btnText) btnText.textContent = `מפיק PDF חתום…`;
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await Promise.race([
+            document.fonts.ready,
+            new Promise(function(resolve) { setTimeout(resolve, 450); })
+          ]);
+        }
+
+        const canvases = renderPoaPages(data);
+        const pdfBlob = buildPdfBlobFromCanvases(canvases);
+
+        if (generatedPdfUrl) {
+          try { URL.revokeObjectURL(generatedPdfUrl); } catch (_) {}
+        }
+        generatedPdfBlob = pdfBlob;
+        generatedPdfUrl = URL.createObjectURL(pdfBlob);
+        generatedFilename = `gefen-poa-${data.taxId}.pdf`;
+        lastSubmissionData = data;
+
+        previewDataUrls = canvases.map(function(c) {
+          return c.toDataURL('image/png');
+        });
+
+        triggerPdfDownload();
+        showCompletionScreen(data);
+        await saveAppStateNow(true);
+      } finally {
+        if (btn) btn.disabled = false;
+        if (btnText) btnText.innerHTML = `הפקת ייפוי כוח חתום (<bdi dir="ltr">PDF</bdi>)`;
+      }
+    }
+
+    function triggerPdfDownload() {
+      if (!generatedPdfUrl) return;
+      const a = document.createElement('a');
+      a.href = generatedPdfUrl;
+      a.download = generatedFilename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function buildEmailCopyDetails(data) {
+      const subject = `ייפוי כוח חתום לעתירת ספקי גפ"ן (מכרז 13/3.2022) - ${data.name} (${data.taxId})`;
+      const body =
+        `שלום רב משרד עו"ד דרויש גבע,\n\n` +
+        `מצורף ייפוי כוח חתום על ידי (${data.name}, ת.ז./ע.מ./ח.פ. ${data.taxId}) לצורך ייצוג בעתירה לבג"ץ בעניין מכרז גפ"ן מס' 13/3.2022.\n\n` +
+        `כתובת: ${data.address}\n` +
+        `דוא"ל: ${data.email}\n` +
+        (data.activityField ? `תחום פעילות בגפ"ן: ${data.activityField}\n` : ``) +
+        `\nתודה רבה.`;
+      return { subject, body };
+    }
+
+    function buildMailtoHref(data) {
+      const details = buildEmailCopyDetails(data);
+      return `mailto:${LAWYER_EMAIL}?cc=${encodeURIComponent(data.email)}&subject=${encodeURIComponent(details.subject)}&body=${encodeURIComponent(details.body)}`;
+    }
+
+    function buildColleagueWhatsAppMessage() {
+      return (
+        `היי, חתמתי עכשיו על ייפוי הכוח לעתירת ספקי גפ"ן לבג"ץ (מכרז 13/3.2022) — ללא שום עלות או התחייבות (0 ש"ח) ותוך דקה מהנייד.\n` +
+        `חשוב שנצטרף כולנו — גם מי שאין לו תלונות כרגע — כדי שיהיו 500+ ספקים מאחורי העתירה למען עתיד המכרז ותנאי העבודה של כולנו.\n` +
+        `הדד-ליין לעו"ד: רביעי 23.12.2026 בשעה 17:00.`
+      );
+    }
+
+    function canUseMobileFileShare() {
+      if (!generatedPdfBlob || typeof navigator === 'undefined') return false;
+      if (typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function') return false;
+      try {
+        const testFile = new File([generatedPdfBlob], generatedFilename, { type: 'application/pdf' });
+        return navigator.canShare({ files: [testFile] });
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function showCompletionScreen(data) {
+      const formSec = document.getElementById('form-section');
+      const compSec = document.getElementById('completion-panel');
+      if (formSec) formSec.setAttribute('hidden', '');
+      if (compSec) compSec.removeAttribute('hidden');
+
+      const elCheckFile = document.getElementById('checklist-filename');
+      const elPrevFile = document.getElementById('preview-filename-label');
+      const elDeskFile = document.getElementById('desktop-filename-bold');
+      const elGmailFile = document.getElementById('gmail-box-filename');
+      if (elCheckFile) elCheckFile.innerHTML = `<bdi dir="ltr">${escapeHtml(generatedFilename)}</bdi>`;
+      if (elPrevFile) elPrevFile.innerHTML = `<bdi dir="ltr">${escapeHtml(generatedFilename)}</bdi>`;
+      if (elDeskFile) elDeskFile.innerHTML = `<bdi dir="ltr">${escapeHtml(generatedFilename)}</bdi>`;
+      if (elGmailFile) elGmailFile.innerHTML = `<bdi dir="ltr">${escapeHtml(generatedFilename)}</bdi>`;
+
+      showPreviewPage(previewDataUrls.length >= 2 ? 2 : 1);
+
+      const mailtoHref = buildMailtoHref(data);
+      const mobMailto = document.getElementById('mobile-mailto-link');
+      const deskMailto = document.getElementById('desktop-mailto-link');
+      if (mobMailto) mobMailto.setAttribute('href', mailtoHref);
+      if (deskMailto) deskMailto.setAttribute('href', mailtoHref);
+
+      const emailDetails = buildEmailCopyDetails(data);
+      const elCc = document.getElementById('draft-cc-val');
+      const elSubj = document.getElementById('draft-subject-val');
+      const elBody = document.getElementById('draft-body-val');
+      if (elCc) elCc.textContent = data.email;
+      if (elSubj) elSubj.textContent = emailDetails.subject;
+      if (elBody) elBody.textContent = emailDetails.body;
+
+      const waLink = document.getElementById('wa-share-link');
+      if (waLink) {
+        waLink.setAttribute('href', `whatsapp://send?text=${encodeURIComponent(buildColleagueWhatsAppMessage())}`);
+      }
+
+      const mobDispatch = document.getElementById('mobile-dispatch');
+      const deskDispatch = document.getElementById('desktop-dispatch');
+      if (canUseMobileFileShare()) {
+        if (mobDispatch) mobDispatch.removeAttribute('hidden');
+        if (deskDispatch) deskDispatch.setAttribute('hidden', '');
+      } else {
+        if (mobDispatch) mobDispatch.setAttribute('hidden', '');
+        if (deskDispatch) deskDispatch.removeAttribute('hidden');
+      }
+
+      /* Reset step 3 & colleague highlight when newly generated */
+      const step3 = document.getElementById('step-3');
+      const step3Badge = document.getElementById('step-3-badge');
+      const colleagueBlock = document.getElementById('colleague-block');
+      if (step3) {
+        step3.classList.remove('is-done');
+        step3.classList.add('is-active');
+      }
+      if (step3Badge) step3Badge.textContent = `←`;
+      if (colleagueBlock) colleagueBlock.classList.remove('is-highlighted');
+
+      if (compSec && typeof compSec.scrollIntoView === 'function') {
+        compSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function showPreviewPage(pageNum) {
+      const idx = Math.max(0, Math.min(previewDataUrls.length - 1, pageNum - 1));
+      currentPreviewPage = idx + 1;
+      const imgEl = document.getElementById('pdf-preview-img');
+      if (imgEl && previewDataUrls[idx]) {
+        imgEl.src = previewDataUrls[idx];
+      }
+      const btn1 = document.getElementById('prev-page-1-btn');
+      const btn2 = document.getElementById('prev-page-2-btn');
+      if (btn1 && btn2) {
+        btn1.className = currentPreviewPage === 1 ? 'btn btn-primary btn-sm' : 'btn btn-subtle btn-sm';
+        btn2.className = currentPreviewPage === 2 ? 'btn btn-primary btn-sm' : 'btn btn-subtle btn-sm';
+        if (previewDataUrls.length < 2) {
+          btn2.setAttribute('hidden', '');
+        } else {
+          btn2.removeAttribute('hidden');
+        }
+      }
+    }
+
+    function editFormAgain() {
+      const formSec = document.getElementById('form-section');
+      const compSec = document.getElementById('completion-panel');
+      if (compSec) compSec.setAttribute('hidden', '');
+      if (formSec) formSec.removeAttribute('hidden');
+    }
+
+    function markSendInitiated() {
+      const step3 = document.getElementById('step-3');
+      const step3Badge = document.getElementById('step-3-badge');
+      const colleagueBlock = document.getElementById('colleague-block');
+      if (step3) {
+        step3.classList.remove('is-active');
+        step3.classList.add('is-done');
+      }
+      if (step3Badge) step3Badge.textContent = `✓`;
+      if (colleagueBlock) colleagueBlock.classList.add('is-highlighted');
+    }
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function shareSignedPdfMobile() {
+      if (!generatedPdfBlob) return;
+      await copyToClipboard(LAWYER_EMAIL);
+      const toast = document.getElementById('mobile-copy-toast');
+      if (toast) toast.removeAttribute('hidden');
+
+      const file = new File([generatedPdfBlob], generatedFilename, { type: 'application/pdf' });
+      const details = lastSubmissionData ? buildEmailCopyDetails(lastSubmissionData) : { subject: `ייפוי כוח גפ"ן`, body: `` };
+
+      try {
+        await navigator.share({
+          files: [file],
+          title: details.subject,
+          text: `אל: ${LAWYER_EMAIL}\n${details.body}`
+        });
+        markSendInitiated();
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          const mobLink = document.getElementById('mobile-mailto-link');
+          if (mobLink) mobLink.click();
+        }
+      }
+    }
+
+    async function openDesktopGmailDraft() {
+      const box = document.getElementById('gmail-draft-box');
+      if (box) {
+        box.removeAttribute('hidden');
+        if (typeof box.scrollIntoView === 'function') {
+          box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      if (lastSubmissionData) {
+        const details = buildEmailCopyDetails(lastSubmissionData);
+        await copyToClipboard(details.body);
+        showDesktopToast(`גוף המייל הועתק ללוח. פתחו את mail.google.com, הדביקו את השדות וצרפו את ${generatedFilename}.`);
+      }
+      markSendInitiated();
+    }
+
+    function showDesktopToast(msg) {
+      const toast = document.getElementById('desktop-copy-toast');
+      const toastText = document.getElementById('desktop-copy-toast-text');
+      if (toastText) toastText.textContent = msg;
+      if (toast) toast.removeAttribute('hidden');
+    }
+
+    async function copyLawyerEmail() {
+      await copyToClipboard(LAWYER_EMAIL);
+      const lbl = document.getElementById('copy-lawyer-label');
+      if (lbl) lbl.textContent = `הכתובת הועתקה!`;
+      showDesktopToast(`הכתובת ${LAWYER_EMAIL} הועתקה ללוח.`);
+      setTimeout(function() {
+        if (lbl) lbl.textContent = `העתקת כתובת העו״ד`;
+      }, 2500);
+    }
+
+    async function copyTextField(val, feedback) {
+      await copyToClipboard(val);
+      showDesktopToast(feedback);
+    }
+
+    async function copyCcField() {
+      if (!lastSubmissionData) return;
+      await copyToClipboard(lastSubmissionData.email);
+      showDesktopToast(`כתובת ה-CC הועתקה ללוח.`);
+    }
+
+    async function copySubjectField() {
+      if (!lastSubmissionData) return;
+      await copyToClipboard(buildEmailCopyDetails(lastSubmissionData).subject);
+      showDesktopToast(`נושא המייל הועתק ללוח.`);
+    }
+
+    async function copyBodyField() {
+      if (!lastSubmissionData) return;
+      await copyToClipboard(buildEmailCopyDetails(lastSubmissionData).body);
+      showDesktopToast(`גוף ההודעה הועתק ללוח.`);
+    }
+
+    async function copyColleagueMessage() {
+      await copyToClipboard(buildColleagueWhatsAppMessage());
+      const toast = document.getElementById('wa-copy-toast');
+      const lbl = document.getElementById('copy-wa-msg-label');
+      if (toast) toast.removeAttribute('hidden');
+      if (lbl) lbl.textContent = `ההודעה הועתקה!`;
+      setTimeout(function() {
+        if (lbl) lbl.textContent = `העתקת הודעה מוכנה`;
+      }, 2500);
+    }
+
+    /* State Persistence via notebookAppApi (never stores raster images) */
+    let persistTimer = null;
+    function persistStateDebounced() {
+      clearTimeout(persistTimer);
+      persistTimer = setTimeout(function() {
+        saveAppStateNow(false);
+      }, 300);
+    }
+
+    async function saveAppStateNow(completedFlag) {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      const payload = {
+        fullName: document.getElementById('input-name')?.value || '',
+        taxId: document.getElementById('input-id')?.value || '',
+        address: document.getElementById('input-address')?.value || '',
+        email: document.getElementById('input-email')?.value || '',
+        activityField: document.getElementById('input-field')?.value || '',
+        sigMode: sigMode,
+        typedSig: document.getElementById('input-typed-sig')?.value || '',
+        agreed: Boolean(document.getElementById('input-legal-agree')?.checked),
+        hasGeneratedOnce: Boolean(completedFlag)
+      };
+      try {
+        await window.notebookAppApi.setAppState(payload);
+      } catch (_) {}
+    }
+
+    async function restoreAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== 'function') return;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (!saved || typeof saved !== 'object') return;
+
+        if (saved.fullName) {
+          const el = document.getElementById('input-name');
+          if (el) el.value = String(saved.fullName);
+        }
+        if (saved.taxId) {
+          const el = document.getElementById('input-id');
+          if (el) el.value = String(saved.taxId).replace(/\D/g, '').slice(0, 9);
+        }
+        if (saved.address) {
+          const el = document.getElementById('input-address');
+          if (el) el.value = String(saved.address);
+        }
+        if (saved.email) {
+          const el = document.getElementById('input-email');
+          if (el) el.value = String(saved.email);
+        }
+        if (saved.activityField) {
+          const el = document.getElementById('input-field');
+          if (el) el.value = String(saved.activityField);
+        }
+        if (saved.typedSig) {
+          const el = document.getElementById('input-typed-sig');
+          if (el) el.value = String(saved.typedSig);
+          onTypedSigInput();
+        }
+        if (saved.sigMode === 'type' || saved.sigMode === 'draw') {
+          setSigMode(saved.sigMode);
+        }
+        if (typeof saved.agreed === 'boolean') {
+          const chk = document.getElementById('input-legal-agree');
+          if (chk) chk.checked = saved.agreed;
+        }
+        syncLivePoaPreview();
+      } catch (_) {}
+    }
+
+    /* Initialization */
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      initSignaturePad();
+      syncLivePoaPreview();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      await restoreAppState();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
